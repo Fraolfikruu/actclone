@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Higher Education &amp; Technology Institute — Bootstrap 5 Clone</title>
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bs-font-sans-serif: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+        --brand-navy: #0b2545;
+        --brand-blue: #134074;
+        --brand-accent: #e63946;
+        --brand-gold: #f4a261;
+        --brand-surface: #f8fafc;
+      }
+
+      body {
+        color: #1e293b;
+        scroll-behavior: smooth;
+      }
+
+      .bg-navy {
+        background-color: var(--brand-navy);
+      }
+
+      .bg-surface {
+        background-color: var(--brand-surface);
+      }
+
+      .text-navy {
+        color: var(--brand-navy);
+      }
+
+      .btn-accent {
+        background-color: var(--brand-accent);
+        border-color: var(--brand-accent);
+        color: #fff;
+        font-weight: 600;
+      }
+
+      .btn-accent:hover {
+        background-color: #c92a37;
+        border-color: #c92a37;
+        color: #fff;
+      }
+
+      .btn-navy {
+        background-color: var(--brand-navy);
+        border-color: var(--brand-navy);
+        color: #fff;
+        font-weight: 600;
+      }
+
+      .btn-navy:hover {
+        background-color: var(--brand-blue);
+        border-color: var(--brand-blue);
+        color: #fff;
+      }
+
+      /* Hero Gradient */
+      .hero-section {
+        background: linear-gradient(135deg, #071930 0%, #0b2545 55%, #134074 100%);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-badge {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        color: #f8fafc;
+      }
+
+      /* Card Polish */
+      .hover-lift {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .hover-lift:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 1rem 2rem rgba(11, 37, 69, 0.1) !important;
+      }
+
+      .icon-box {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: rgba(19, 64, 116, 0.1);
+        color: var(--brand-blue);
+        font-size: 1.35rem;
+      }
+
+      /* Program Filter Tabs */
+      .nav-pills .nav-link {
+        color: #475569;
+        font-weight: 600;
+        border-radius: 50rem;
+        padding: 0.55rem 1.25rem;
+      }
+
+      .nav-pills .nav-link.active {
+        background-color: var(--brand-navy);
+        color: #fff;
+      }
+
+      .partner-pill {
+        border: 1px solid #e2e8f0;
+        background: #fff;
+        border-radius: 0.75rem;
+        padding: 1.15rem 1rem;
+        font-weight: 700;
+        color: #475569;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top Info Strip -->
+    <div class="bg-navy text-white-50 small py-2 border-bottom border-secondary border-opacity-25 d-none d-md-block">
+      <div class="container d-flex justify-content-between align-items-center">
+        <div class="d-flex gap-4">
+          <span><i class="bi bi-geo-alt me-1 text-warning"></i> Addis Ababa, Ethiopia</span>
+          <span><i class="bi bi-envelope me-1 text-warning"></i> admissions@example-institute.edu</span>
+        </div>
+        <div class="d-flex gap-3">
+          <a href="#portal" class="text-white-50 text-decoration-none">Student Portal</a>
+          <span>|</span>
+          <a href="#contact" class="text-white-50 text-decoration-none">Apply Online</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navbar -->
+    <nav class="navbar navbar-expand-lg bg-white sticky-top shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-navy" href="#">
+          <span class="bg-navy text-white rounded-3 px-2 py-1 fw-bolder">ACT</span>
+          <div class="lh-1">
+            <span class="d-block fs-6">Academy of Commerce</span>
+            <small class="text-muted fw-normal" style="font-size: 0.72rem;">&amp; Technology (Template)</small>
+          </div>
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+          aria-controls="mainNavbar"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2 fw-medium">
+            <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#programs"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Academic Programs
+              </a>
+              <ul class="dropdown-menu border-0 shadow">
+                <li><a class="dropdown-item" href="#programs">Undergraduate Degrees</a></li>
+                <li><a class="dropdown-item" href="#programs">Postgraduate / Master's</a></li>
+                <li><a class="dropdown-item" href="#programs">Executive &amp; Short Courses</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#pillars">Services &amp; Labs</a></li>
+            <li class="nav-item"><a class="nav-link" href="#testimonials">Community</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+          <div class="d-flex gap-2">
+            <a href="#programs" class="btn btn-outline-secondary btn-sm px-3 py-2">Explore</a>
+            <a href="#applyModal" data-bs-toggle="modal" class="btn btn-accent btn-sm px-3 py-2">
+              Start Application
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section text-white py-5">
+      <div class="container py-lg-5">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <span class="badge hero-badge rounded-pill px-3 py-2 mb-3 fw-semibold">
+              <i class="bi bi-award me-1 text-warning"></i> Accredited Higher Education &amp; Digital Training
+            </span>
+            <h1 class="display-4 fw-extrabold mb-3 lh-sm">
+              Your Gateway to Global Careers &amp; Modern Leadership
+            </h1>
+            <p class="lead text-white-50 mb-4">
+              Combining rigorous academic foundations in Business and Computer Science with
+              hands-on industry projects, international partnerships, and career mentorship.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="#programs" class="btn btn-accent btn-lg px-4">
+                Explore Programs <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+              <a href="#contact" class="btn btn-outline-light btn-lg px-4">
+                Talk to Admissions
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Highlight Card -->
+          <div class="col-lg-5">
+            <div class="card border-0 rounded-4 shadow-lg bg-white text-dark p-3 p-sm-4">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="badge text-bg-primary-subtle text-primary fw-semibold px-3 py-2">
+                  Admissions Open
+                </span>
+                <span class="small text-muted">Regular &amp; Weekend</span>
+              </div>
+              <h2 class="h5 fw-bold text-navy mb-2">Request Program Brochure</h2>
+              <p class="small text-muted mb-3">
+                Get curriculum outlines, tuition schedules, and admission requirements sent directly to you.
+              </p>
+              <form id="quickInquiryForm" novalidate>
+                <div class="mb-2">
+                  <input type="text" class="form-control" placeholder="Full Name" required />
+                </div>
+                <div class="mb-2">
+                  <input type="email" class="form-control" placeholder="Email Address" required />
+                </div>
+                <div class="mb-3">
+                  <select class="form-select" required>
+                    <option value="" selected disabled>Select Program Track</option>
+                    <option>BSc in Computer Science</option>
+                    <option>BA in Business Administration</option>
+                    <option>Master of Business Administration (MBA)</option>
+                    <option>MSc in Computer Science</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-navy w-100 py-2">
+                  Get Brochure &amp; Fee Guide
+                </button>
+              </form>
+              <div id="inquiryFeedback" class="alert alert-success small mt-3 mb-0 d-none">
+                Thank you! Your program guide request has been recorded.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Metrics Strip -->
+        <div class="row row-cols-2 row-cols-md-4 g-4 mt-5 pt-4 border-top border-light border-opacity-10">
+          <div class="col">
+            <div class="h2 fw-extrabold mb-0 text-white">1,500+</div>
+            <div class="small text-white-50">Alumni &amp; Graduates</div>
+          </div>
+          <div class="col">
+            <div class="h2 fw-extrabold mb-0 text-white">4,500+</div>
+            <div class="small text-white-50">Professionals Trained</div>
+          </div>
+          <div class="col">
+            <div class="h2 fw-extrabold mb-0 text-white">7+</div>
+            <div class="small text-white-50">Accredited Programs</div>
+          </div>
+          <div class="col">
+            <div class="h2 fw-extrabold mb-0 text-white">8+</div>
+            <div class="small text-white-50">Years of Excellence</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-5 bg-white">
+      <div class="container py-lg-4">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <span class="text-uppercase fw-bold small text-primary">Who We Are</span>
+            <h2 class="h1 fw-bold text-navy mt-1 mb-3">
+              Bridging Academic Excellence with Real-World Impact
+            </h2>
+            <p class="text-muted mb-3">
+              Founded to cultivate ethical leaders, software engineers, and entrepreneurs, our institution
+              pairs modern curricula with active industry collaboration and applied research.
+            </p>
+            <div class="row g-3 mt-2">
+              <div class="col-sm-6">
+                <div class="d-flex gap-2">
+                  <i class="bi bi-check-circle-fill text-success mt-1"></i>
+                  <div>
+                    <h3 class="h6 fw-bold mb-1">Flexible Schedules</h3>
+                    <p class="small text-muted mb-0">Regular, evening, and weekend cohorts for working adults.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="d-flex gap-2">
+                  <i class="bi bi-check-circle-fill text-success mt-1"></i>
+                  <div>
+                    <h3 class="h6 fw-bold mb-1">Global Curriculum</h3>
+                    <p class="small text-muted mb-0">Case-based learning modeled on international standards.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="row g-3">
+              <div class="col-6">
+                <div class="p-4 rounded-4 bg-surface border h-100">
+                  <div class="icon-box mb-3"><i class="bi bi-laptop"></i></div>
+                  <h3 class="h6 fw-bold text-navy">Modern Tech Labs</h3>
+                  <p class="small text-muted mb-0">Cloud computing, software engineering, and data analytics workspaces.</p>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="p-4 rounded-4 bg-surface border h-100">
+                  <div class="icon-box mb-3"><i class="bi bi-globe2"></i></div>
+                  <h3 class="h6 fw-bold text-navy">Global Partnerships</h3>
+                  <p class="small text-muted mb-0">Collaborative programs and joint certifications with international institutions.</p>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="p-4 rounded-4 bg-navy text-white">
+                  <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                      <h3 class="h5 fw-bold mb-1">Career &amp; Incubation Support</h3>
+                      <p class="small text-white-50 mb-0">
+                        Dedicated internship placement, startup mentorship, and employer networking days.
+                      </p>
+                    </div>
+                    <i class="bi bi-rocket-takeoff fs-1 text-warning ms-3"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic Programs Section (Interactive Bootstrap Tabs) -->
+    <section id="programs" class="py-5 bg-surface border-top border-bottom">
+      <div class="container py-lg-4">
+        <div class="text-center mx-auto mb-4" style="max-width: 680px;">
+          <span class="text-uppercase fw-bold small text-primary">Academic Pathways</span>
+          <h2 class="h1 fw-bold text-navy mt-1">Explore Our Degree &amp; Executive Programs</h2>
+          <p class="text-muted">
+            Switch between academic levels to view degree structures, duration, and study modes.
+          </p>
+        </div>
+
+        <!-- Tabs Navigation -->
+        <ul class="nav nav-pills justify-content-center gap-2 mb-5" id="programTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link active"
+              id="undergrad-tab"
+              data-bs-toggle="pill"
+              data-bs-target="#undergrad"
+              type="button"
+              role="tab"
+            >
+              Undergraduate
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link"
+              id="postgrad-tab"
+              data-bs-toggle="pill"
+              data-bs-target="#postgrad"
+              type="button"
+              role="tab"
+            >
+              Postgraduate
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link"
+              id="short-tab"
+              data-bs-toggle="pill"
+              data-bs-target="#short"
+              type="button"
+              role="tab"
+            >
+              Professional &amp; Short Courses
+            </button>
+          </li>
+        </ul>
+
+        <!-- Tabs Content -->
+        <div class="tab-content" id="programTabsContent">
+          <!-- Undergraduate -->
+          <div class="tab-pane fade show active" id="undergrad" role="tabpanel">
+            <div class="row g-4">
+              <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm rounded-4 hover-lift">
+                  <div class="card-body p-4 d-flex flex-column">
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                      <span class="badge text-bg-primary-subtle text-primary">Undergraduate</span>
+                      <span class="badge text-bg-light border">4 Years · On Campus</span>
+                    </div>
+                    <h3 class="h4 fw-bold text-navy">BSc in Computer Science</h3>
+                    <p class="text-muted">
+                      Master algorithms, full-stack software engineering, artificial intelligence,
+                      cloud architecture, and cybersecurity through hands-on capstone builds.
+                    </p>
+                    <ul class="list-unstyled small text-muted mb-4">
+                      <li class="mb-1"><i class="bi bi-dot text-primary fw-bold"></i> Software Engineering &amp; Web/Mobile Dev</li>
+                      <li class="mb-1"><i class="bi bi-dot text-primary fw-bold"></i> Data Science &amp; Machine Learning Foundations</li>
+                      <li><i class="bi bi-dot text-primary fw-bold"></i> Industry Internship in Year 3/4</li>
+                    </ul>
+                    <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
+                      <span class="small fw-semibold text-navy">Regular &amp; Extension</span>
+                      <a href="#applyModal" data-bs-toggle="modal" class="btn btn-outline-primary btn-sm">
+                        Apply Now
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm rounded-4 hover-lift">
+                  <div class="card-body p-4 d-flex flex-column">
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                      <span class="badge text-bg-primary-subtle text-primary">Undergraduate</span>
+                      <span class="badge text-bg-light border">4 Years · On Campus</span>
+                    </div>
+                    <h3 class="h4 fw-bold text-navy">BA in Business Administration</h3>
+                    <p class="text-muted">
+                      Develop strategic management, financial analysis, digital marketing, and
+                      entrepreneurial capabilities tailored for East African and global markets.
+                    </p>
+                    <ul class="list-unstyled small text-muted mb-4">
+                      <li class="mb-1"><i class="bi bi-dot text-primary fw-bold"></i> Corporate Finance &amp; Accounting</li>
+                      <li class="mb-1"><i class="bi bi-dot text-primary fw-bold"></i> Entrepreneurship &amp; Venture Creation</li>
+                      <li><i class="bi bi-dot text-primary fw-bold"></i> Operations &amp; Supply Chain Strategy</li>
+                    </ul>
+                    <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
+                      <span class="small fw-semibold text-navy">Regular &amp; Extension</span>
+                      <a href="#applyModal" data-bs-toggle="modal" class="btn btn-outline-primary btn-sm">
+                        Apply Now
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Postgraduate -->
+          <div class="tab-pane fade" id="postgrad" role="tabpanel">
+            <div class="row g-4">
+              <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm rounded-4 hover-lift">
+                  <div class="card-body p-4 d-flex flex-column">
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                      <span class="badge text-bg-warning-subtle text-warning-emphasis">Postgraduate</span>
+                      <span class="badge text-bg-light border">2 Years · Weekend / Online</span>
+                    </div>
+                    <h3 class="h4 fw-bold text-navy">Master of Business Administration (MBA)</h3>
+                    <p class="text-muted">
+                      Designed for mid-career professionals and founders seeking executive decision-making,
+                      organizational leadership, and global business strategy.
+                    </p>
+                    <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
+                      <span class="small fw-semibold text-navy">Weekend &amp; Blended</span>
+                      <a href="#applyModal" data-bs-toggle="modal" class="btn btn-outline-primary btn-sm">
+                        Apply Now
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm rounded-4 hover-lift">
+                  <div class="card-body p-4 d-flex flex-column">
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                      <span class="badge text-bg-warning-subtle text-warning-emphasis">Postgraduate</span>
+                      <span class="badge text-bg-light border">2 Years · Weekend / Online</span>
+                    </div>
+                    <h3 class="h4 fw-bold text-navy">MSc in Computer Science</h3>
+                    <p class="text-muted">
+                      Advanced graduate study in distributed systems, applied AI, enterprise security,
+                      and thesis-driven technology research.
+                    </p>
+                    <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
+                      <span class="small fw-semibold text-navy">Weekend &amp; Blended</span>
+                      <a href="#applyModal" data-bs-toggle="modal" class="btn btn-outline-primary btn-sm">
+                        Apply Now
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Short Courses -->
+          <div class="tab-pane fade" id="short" role="tabpanel">
+            <div class="row g-4">
+              <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+                  <span class="badge text-bg-success-subtle text-success align-self-start mb-3">8–12 Weeks</span>
+                  <h3 class="h5 fw-bold text-navy">Data Analytics &amp; BI</h3>
+                  <p class="small text-muted mb-0">SQL, Python, Power BI, and executive dashboard storytelling.</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+                  <span class="badge text-bg-success-subtle text-success align-self-start mb-3">12 Weeks</span>
+                  <h3 class="h5 fw-bold text-navy">Full-Stack Web Engineering</h3>
+                  <p class="small text-muted mb-0">Modern JavaScript, REST APIs, relational databases, and cloud deployment.</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+                  <span class="badge text-bg-success-subtle text-success align-self-start mb-3">6 Weeks</span>
+                  <h3 class="h5 fw-bold text-navy">Project Management (PMP Prep)</h3>
+                  <p class="small text-muted mb-0">Agile, Scrum, risk governance, and enterprise delivery frameworks.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Pillars / Capabilities Grid -->
+    <section id="pillars" class="py-5 bg-white">
+      <div class="container py-lg-4">
+        <div class="text-center mx-auto mb-5" style="max-width: 680px;">
+          <span class="text-uppercase fw-bold small text-primary">Ecosystem</span>
+          <h2 class="h1 fw-bold text-navy mt-1">Six Pillars of Institutional Impact</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <div class="p-4 border rounded-4 h-100 hover-lift">
+              <div class="icon-box mb-3"><i class="bi bi-mortarboard"></i></div>
+              <h3 class="h5 fw-bold text-navy">Degree Education</h3>
+              <p class="small text-muted mb-0">Accredited undergraduate and graduate programs taught by experienced faculty.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="p-4 border rounded-4 h-100 hover-lift">
+              <div class="icon-box mb-3"><i class="bi bi-people"></i></div>
+              <h3 class="h5 fw-bold text-navy">Corporate Training</h3>
+              <p class="small text-muted mb-0">Custom upskilling workshops for banks, telecoms, NGOs, and public agencies.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="p-4 border rounded-4 h-100 hover-lift">
+              <div class="icon-box mb-3"><i class="bi bi-cpu"></i></div>
+              <h3 class="h5 fw-bold text-navy">Digital Transformation</h3>
+              <p class="small text-muted mb-0">Advisory and software engineering support for modernizing organizations.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="p-4 border rounded-4 h-100 hover-lift">
+              <div class="icon-box mb-3"><i class="bi bi-lightbulb"></i></div>
+              <h3 class="h5 fw-bold text-navy">Innovation &amp; Incubation</h3>
+              <p class="small text-muted mb-0">Venture coaching, hackathons, and seed readiness for student founders.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="p-4 border rounded-4 h-100 hover-lift">
+              <div class="icon-box mb-3"><i class="bi bi-journal-richtext"></i></div>
+              <h3 class="h5 fw-bold text-navy">Applied Research</h3>
+              <p class="small text-muted mb-0">Policy briefs, economic studies, and technology publications.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="p-4 border rounded-4 h-100 hover-lift">
+              <div class="icon-box mb-3"><i class="bi bi-briefcase"></i></div>
+              <h3 class="h5 fw-bold text-navy">Career Services</h3>
+              <p class="small text-muted mb-0">Resume clinics, mock interviews, and direct employer recruitment pipelines.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Partners Strip -->
+        <div class="mt-5 pt-4">
+          <p class="text-center small text-uppercase fw-bold text-muted mb-3">
+            Academic &amp; Industry Collaboration Network
+          </p>
+          <div class="row row-cols-2 row-cols-md-5 g-3">
+            <div class="col"><div class="partner-pill">Global University Partner</div></div>
+            <div class="col"><div class="partner-pill">Cloud Academy Network</div></div>
+            <div class="col"><div class="partner-pill">FinTech Innovation Hub</div></div>
+            <div class="col"><div class="partner-pill">Enterprise Leadership Lab</div></div>
+            <div class="col"><div class="partner-pill">Digital Skills Alliance</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-5 bg-surface border-top">
+      <div class="container py-lg-4">
+        <div class="text-center mx-auto mb-5" style="max-width: 640px;">
+          <span class="text-uppercase fw-bold small text-primary">Student &amp; Alumni Voices</span>
+          <h2 class="h1 fw-bold text-navy mt-1">Hear From Our Community</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+              <div class="text-warning mb-2">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              </div>
+              <p class="text-muted small mb-4">
+                "The practical lab sessions and supportive instructors helped me transition from
+                basic coding to building production web applications before graduation."
+              </p>
+              <div class="mt-auto">
+                <div class="fw-bold text-navy">Selamawit T.</div>
+                <div class="small text-muted">BSc Computer Science Alumni</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+              <div class="text-warning mb-2">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              </div>
+              <p class="text-muted small mb-4">
+                "Balancing a full-time banking role with weekend MBA classes was seamless. Every
+                case study connected directly to real strategic challenges at work."
+              </p>
+              <div class="mt-auto">
+                <div class="fw-bold text-navy">Dawit M.</div>
+                <div class="small text-muted">MBA Graduate</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+              <div class="text-warning mb-2">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              </div>
+              <p class="text-muted small mb-4">
+                "Our corporate team completed a customized data analytics bootcamp that immediately
+                improved how we track operations and customer metrics."
+              </p>
+              <div class="mt-auto">
+                <div class="fw-bold text-navy">Hanna G.</div>
+                <div class="small text-muted">Corporate Training Partner</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action Banner -->
+    <section class="py-5 bg-navy text-white">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <h2 class="h2 fw-bold mb-2">Ready to Take the Next Step in Your Education?</h2>
+            <p class="text-white-50 mb-0">
+              Applications are open for upcoming intakes across undergraduate, graduate, and short-course tracks.
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a href="#applyModal" data-bs-toggle="modal" class="btn btn-accent btn-lg px-4">
+              Apply Online Today
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-dark text-white-50 pt-5 pb-4">
+      <div class="container">
+        <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-25">
+          <div class="col-lg-4">
+            <h3 class="h5 text-white fw-bold mb-3">ACT Landing Template</h3>
+            <p class="small">
+              A responsive higher-education website layout built with Bootstrap 5 utilities,
+              interactive tabs, cards, and modals.
+            </p>
+            <div class="d-flex gap-3 fs-5">
+              <a href="#" class="text-white-50"><i class="bi bi-linkedin"></i></a>
+              <a href="#" class="text-white-50"><i class="bi bi-facebook"></i></a>
+              <a href="#" class="text-white-50"><i class="bi bi-telegram"></i></a>
+              <a href="#" class="text-white-50"><i class="bi bi-youtube"></i></a>
+            </div>
+          </div>
+
+          <div class="col-6 col-lg-2">
+            <h4 class="h6 text-white fw-bold mb-3">Programs</h4>
+            <ul class="list-unstyled small d-grid gap-2">
+              <li><a href="#programs" class="text-white-50 text-decoration-none">Computer Science</a></li>
+              <li><a href="#programs" class="text-white-50 text-decoration-none">Business Admin</a></li>
+              <li><a href="#programs" class="text-white-50 text-decoration-none">MBA</a></li>
+              <li><a href="#programs" class="text-white-50 text-decoration-none">Short Courses</a></li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-lg-2">
+            <h4 class="h6 text-white fw-bold mb-3">Quick Links</h4>
+            <ul class="list-unstyled small d-grid gap-2">
+              <li><a href="#about" class="text-white-50 text-decoration-none">About Us</a></li>
+              <li><a href="#pillars" class="text-white-50 text-decoration-none">Services</a></li>
+              <li><a href="#testimonials" class="text-white-50 text-decoration-none">Alumni</a></li>
+              <li><a href="#applyModal" data-bs-toggle="modal" class="text-white-50 text-decoration-none">Admissions</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-4">
+            <h4 class="h6 text-white fw-bold mb-3">Campus Contact</h4>
+            <ul class="list-unstyled small d-grid gap-2">
+              <li><i class="bi bi-geo-alt me-2 text-warning"></i> ICT Park / Bole Sub-City, Addis Ababa</li>
+              <li><i class="bi bi-telephone me-2 text-warning"></i> +251 11 000 0000</li>
+              <li><i class="bi bi-envelope me-2 text-warning"></i> info@example-institute.edu</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-3 d-flex flex-column flex-sm-row justify-content-between small">
+          <span>&copy; 2026 Higher Ed Bootstrap Template. Built for educational &amp; portfolio use.</span>
+          <span>Bootstrap 5.3</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Application Modal -->
+    <div class="modal fade" id="applyModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow">
+          <div class="modal-header border-0 pb-0">
+            <h5 class="modal-title fw-bold text-navy">Start Your Application</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="modalApplyForm">
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Full Name</label>
+                <input type="text" class="form-control" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Phone Number</label>
+                <input type="tel" class="form-control" placeholder="+251 9..." required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Program of Interest</label>
+                <select class="form-select" required>
+                  <option value="bsc-cs">BSc in Computer Science</option>
+                  <option value="ba-bm">BA in Business Administration</option>
+                  <option value="mba">Master of Business Administration (MBA)</option>
+                  <option value="msc-cs">MSc in Computer Science</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-accent w-100">Submit Application</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      document.getElementById("quickInquiryForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        document.getElementById("inquiryFeedback").classList.remove("d-none");
+        this.reset();
+      });
+
+      document.getElementById("modalApplyForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const modalEl = document.getElementById("applyModal");
+        bootstrap.Modal.getInstance(modalEl).hide();
+        alert("Application submitted! Our admissions team will contact you.");
+        this.reset();
+      });
+    </script>
+  </body>
+</html>
